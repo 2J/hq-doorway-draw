@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Doorway Draw",
+  "short_name": "Doorway Draw",
+  "description": "“You’re early.” Play the same doorway scene four ways in one minute. Each draw gives you a different reason to say the line.",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#ffca75",
+  "background_color": "#ffca75",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

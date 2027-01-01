@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://styleon.dev/p/doorway-draw/sitemap.xml

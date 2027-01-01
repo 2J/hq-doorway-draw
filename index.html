@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="styleon-version" content="0bec2c717e5b878c">
+<meta name="styleon-feedback" content="v1">
+<meta name="styleon-layout" content="5">
+<meta name="styleon-delivery" content="https://2j.github.io/hq-doorway-draw/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qT/L2tWz6F3Xx1Ul3Pl0T83L4eXmYbKxz5FwBNSqi1w='; style-src 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://styleon.dev/api/feedback/hq-doorway-draw/0bec2c717e5b878c">
+<title>Doorway Draw</title>
+<meta name="description" content="“You’re early.” Play the same doorway scene four ways in one minute. Each draw gives you a different reason to say the line.">
+<meta name="theme-color" content="#ffca75">
+<link rel="canonical" href="https://styleon.dev/p/doorway-draw/">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doorway Draw">
+<meta property="og:description" content="“You’re early.” Play the same doorway scene four ways in one minute. Each draw gives you a different reason to say the line.">
+<meta property="og:url" content="https://styleon.dev/p/doorway-draw/">
+<style>:root{--accent:#ff724f;--canvas:#ffca75}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:45% 55%;grid-template-rows:auto 1fr auto;
+ --pad:clamp(30px,5vw,94px);--ink:#193f35;--paper:#fbfaf4;--rule:#d5d8cd;--muted:#536359;--shine:#dafa62;
+ background:linear-gradient(to right,var(--canvas) 45%,var(--paper) 45%);color:var(--ink);
+ font:17px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+body.picker{--ink:#321d18;--paper:#fff8e9;--rule:#dccdb9;--muted:#6b5444;--shine:#ffb160}
+body.rank{--ink:#172273;--paper:#f7f7f5;--rule:#d2d3d9;--muted:#535672;--shine:#ced3ff}
+header,main{display:contents}
+section{min-width:0}
+svg{display:block;width:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,a,textarea,input{font:inherit;color:inherit;touch-action:manipulation}
+button,a{min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border:none;background:none;text-decoration:none;font-size:14px;font-weight:560;padding:0 13px;border-radius:5px}
+button:hover,a:hover{background:#0000000a}
+:focus-visible{outline:3px solid #d44b26;outline-offset:4px}
+.picker :focus-visible{outline-color:#6640d0}
+.brand,.links{display:flex;align-items:center;min-height:94px;gap:12px;padding-inline:var(--pad)}
+.brand,.for,.plate,#track,li:not(:has(label)):before{font:600 12px/1.4 "SFMono-Regular",Consolas,"Liberation Mono",monospace;text-transform:uppercase;letter-spacing:.075em}
+.brand svg{width:32px}
+.brand{grid-column:1;font-size:13px}
+.links{grid-column:2;justify-content:flex-end;gap:4px}
+[data-share]{border:1px solid var(--rule)}
+#shared:not(:empty){position:absolute;right:var(--pad);top:80px;max-width:44%;font-size:14px;background:var(--paper)}
+.rank .brand,.rank .intro{color:#f3f1ff}
+h1,h2,p,ol{margin:0}
+.intro{grid-area:2 / 1 / 4 / 2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ padding:32px var(--pad) clamp(40px,6vh,106px)}
+h1{font-size:clamp(52px,6.6vw,110px);font-weight:620;letter-spacing:-.043em;line-height:.965;margin:22px 0;text-wrap:balance}
+.picker h1{font:italic 500 clamp(62px,7.1vw,126px)/.94 Georgia,serif;letter-spacing:-.049em}
+.rank h1{font-family:"Avenir Next",system-ui,sans-serif;font-weight:620;letter-spacing:-.033em}.rank .brand g{stroke:currentColor}
+.summary{font-size:clamp(17px,1.48vw,23px);max-width:40ch;text-wrap:pretty;line-height:1.45}
+.art{width:min(100%,412px,50vh);margin:clamp(30px,5vh,58px) auto 0;stroke:none}
+.plate{margin-top:15px;display:flex;gap:20px;align-items:center;width:100%;font-size:12px}
+.plate i{display:block;flex:1;height:9px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px);opacity:.46}
+#needle{transition:transform .54s cubic-bezier(.15,.8,.28,1.06)}
+#aperture{transition:transform .7s cubic-bezier(.17,.7,.26,1);transform-origin:200px 140px}
+#fold path{transition:transform .45s ease-out}
+.sheet{grid-area:2 / 2 / 3 / 3;align-self:center;padding:26px var(--pad) 20px}
+.row,#tools,footer{display:flex;align-items:center;justify-content:space-between;gap:13px}
+h2{font-size:clamp(24px,2.1vw,36px);font-weight:605;line-height:1.1;letter-spacing:-.029em}
+#heading:focus{outline:none}
+[data-edit],#reset,#copy{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+[data-edit],#reset{margin-right:-11px;flex:none}
+#copy{margin-left:-11px}
+#track{display:flex;align-items:center;gap:4px;margin:14px 0}
+#track i{flex:1;background:var(--rule);height:5px}
+#track i.on{background:var(--ink)}
+#track span{margin-left:12px;color:var(--muted);font-size:13px;letter-spacing:.02em;white-space:nowrap}
+ol{padding:0;list-style:none;counter-reset:step}
+li{border-bottom:1px solid var(--rule);counter-increment:step}
+li,li label{display:flex;align-items:center;gap:18px;line-height:1.35}
+li:hover:has(input){background:#193f3508}
+li:not(:has(label)),li label{min-height:60px;padding:12px 0}
+li:not(:has(label)):before{content:counter(step,decimal-leading-zero);color:var(--muted);flex:none;white-space:nowrap}
+li label{width:100%;cursor:pointer}
+li input{flex:none;appearance:none;cursor:pointer;width:26px;height:26px;background:none;border:1.6px solid var(--ink);border-radius:50%;margin:0}
+li input:checked{background:var(--ink)}
+li input:checked:after{content:"";display:block;width:6px;height:13px;margin:2px 8px;border:solid var(--shine);border-width:0 2px 2px 0;transform:rotate(45deg)}
+li:has(:checked),li.past{color:var(--muted);text-decoration-line:line-through;text-decoration-thickness:1px}
+.rank li:first-child.winner{background:var(--shine);font-weight:600;padding-inline:12px}
+body:not(.picker) output, .picker output:empty{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.picker .sheet{display:flex;flex-direction:column}
+.picker #content{display:contents}
+.picker #list{order:1;margin-top:12px}
+.picker #tools,.picker #manual,.picker #record,.picker [data-feedback]{order:2}
+.picker output:not(:empty){display:block;min-height:175px;margin:10px 0;line-height:1.35;color:var(--muted);font-size:15px}
+.picker output strong{display:block;letter-spacing:-.043em;line-height:1.04;color:var(--ink);font:italic 500 clamp(44px,4.4vw,68px)/1.06 Georgia,serif;margin-bottom:24px;text-wrap:pretty}
+summary{cursor:pointer;min-height:48px;padding:13px 0;font-size:15px;font-weight:600}
+details{margin-top:10px;border-block:1px solid var(--rule)}
+#history li{padding-block:10px;min-height:44px;font-size:15px}
+#history li:last-child{border:0}
+.controls{margin-top:20px}
+.picker .controls{margin-top:10px}
+#tools{flex-wrap:wrap}
+#tools #reset{margin-left:auto}
+#notice:empty{display:none}
+:is(.rank,.checklist) .controls #copy{flex:1;min-height:56px;background:var(--ink);color:var(--paper);font-size:17px;text-decoration:none;margin:0;justify-content:space-between;padding:12px 19px}
+:is(.rank,.checklist) .controls #copy:after{content:"";width:12px;height:14px;border:1.5px solid var(--shine);box-shadow:-4px -4px 0 -1px var(--ink),-4px -4px 0 var(--shine);margin-left:8px;border-radius:2px}
+:is(.rank,.checklist) .controls #copy:hover{background:#0b3128}
+:is(.rank,.checklist) .controls:has(#copy:not([hidden])) [data-run]{background:transparent;flex:none;padding:0 4px;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+:is(.rank,.checklist) .controls:has(#copy:not([hidden])) [data-run] svg{display:none}
+.checklist li.next{font-weight:550}
+.checklist li.next label:after{content:'Next';margin-left:auto;color:#285c4e;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase}
+.rank #tools{margin-top:0}
+.rank .controls #copy:hover{background:#111859}
+.rank .controls #copy{justify-content:center;gap:7px}
+.rank .controls #copy:after{display:none}
+.rank .controls #undo{font-size:14px}
+.rank #reset{margin-left:auto}
+.rank #duel{margin-top:24px}
+.rank .option{transition:background .15s ease-in-out}
+.rank .option:focus-visible{outline-offset:3px}
+.rank .option:before{font-size:16px}
+.rank .brand svg{stroke:#f4f2ff}
+.rank .sheet:has(.option)>.controls{justify-content:flex-start}
+.rank .sheet:has(.option)>#tools{align-self:flex-end}
+
+.rank .option{font-size:clamp(21px,2vw,32px);letter-spacing:-.025em;font-weight:520;padding:28px;min-height:124px}
+.rank .option:before{font-family:ui-monospace,monospace}
+.rank .option:focus-visible{outline-color:#1a2dc3}
+.rank .option:disabled{opacity:.6}
+.rank #undo[disabled]{opacity:.48;cursor:default}
+#tools:has(#copy[hidden]):has(#reset[hidden]):has(#notice:empty){display:none}
+
+[data-run]{flex:1;justify-content:space-between;min-height:58px;background:var(--ink);color:var(--paper);font-size:17px;padding:12px 21px}
+[data-run] svg{width:23px;color:var(--shine)}
+[data-run]:hover{background:color-mix(in srgb,var(--ink) 86%,black)}
+#undo{border:1px solid var(--rule);min-height:54px}
+#tools{margin-top:6px}
+#notice{font-size:13px}
+#editor{margin-top:20px}
+#editor label,small{display:block}
+small{font-size:14px;margin:4px 0 12px;color:var(--muted)}
+#error{color:#992e1a;font-weight:550}
+textarea{width:100%;background:white;border:1px solid var(--ink);border-radius:6px;padding:14px;line-height:1.55;resize:vertical}
+#duel{display:grid;gap:10px;margin-top:14px}
+#duel:empty{display:none}
+.option{padding:18px;min-height:84px;font-size:19px;background:var(--paper);border:1px solid var(--ink);
+ text-align:left;justify-content:flex-start;gap:18px}
+.option:before{content:'A';display:grid;place-items:center;min-width:2em;min-height:2em;border-radius:100%;background:#e6e7fa;font-size:14px}
+.option+.option:before{content:'B'}
+.option:hover{background:var(--shine)}
+[data-feedback]{font-size:14px;width:fit-content;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+section[data-feedback]{text-decoration:none}
+footer{grid-area:3 / 2 / 4 / 3;padding:18px var(--pad);min-height:72px;color:var(--muted);font-size:13px}
+footer a{min-width:0;padding-inline:4px}
+@media(max-width:950px){
+ body{--pad:32px;font-size:16px}
+ h1{font-size:54px}.picker h1{font-size:64px}
+}
+@media(max-width:760px){
+ body{--pad:5.3vw;background:var(--paper);display:flex;flex-direction:column}
+ header{display:flex;justify-content:space-between;align-items:center;background:var(--canvas);padding:5px var(--pad);gap:6px}
+ .brand,.links{padding:0;min-height:50px;gap:5px}
+ .brand{font-size:11px;line-height:1.18;letter-spacing:.035em}.brand svg{width:25px}
+ .links{flex:none}.links>*{font-size:13px;gap:5px;padding:0 7px}.links svg{width:16px}
+ [data-download] svg{display:none}
+ [data-share]{border-color:currentColor;min-height:44px}
+ .rank .links{color:#f3f1ff}
+ #shared:not(:empty){position:static;order:0;max-width:none;padding:8px var(--pad)}
+ .intro{background:var(--canvas);padding:18px var(--pad) 22px;position:relative;display:grid;grid-template-columns:1fr 29%;gap:10px 12px}
+ .intro>*{min-width:0}
+ .for{font-size:11px;overflow-wrap:anywhere}
+ h1,.picker h1{font-size:clamp(37px,10.2vw,58px);margin:0;line-height:1.02;align-self:center}
+ .picker h1{font-size:clamp(43px,11.4vw,66px)}
+ .art{grid-area:1 / 2 / 2 / 3;width:100%;margin:0;align-self:center}
+ .plate{display:none}.summary{grid-column:1/-1;font-size:16px;max-width:none}
+ .sheet{padding:18px var(--pad) 0;width:100%}
+ #track{margin:6px 0 8px}
+ li,li label{gap:13px}
+ li:not(:has(label)),li label{min-height:52px;padding:11px 0}
+ li input{width:25px;height:25px}
+ .controls{margin-top:16px}
+ [data-run],#undo{min-height:52px}
+ .rank .option{font-size:19px;min-height:95px;padding:16px;gap:13px}
+ .rank #duel{margin-top:14px}
+ .rank .controls{gap:8px}
+ .rank .controls #undo{padding-inline:10px}
+ .rank .controls #copy{padding-inline:8px}
+ .rank .controls:has(#copy:not([hidden])) [data-run]{padding-inline:2px}
+ .picker output strong{font-size:clamp(32px,9.2vw,46px);margin-bottom:13px}
+ .picker output:not(:empty){min-height:144px}
+ :is(.rank,.checklist) .controls #copy{font-size:16px;padding-inline:13px;min-height:52px}
+ :is(.rank,.checklist) .controls:has(#copy:not([hidden])) [data-run]{font-size:14px}
+ .checklist li.next label:after{display:none}
+ footer{margin-top:auto;padding:16px var(--pad);gap:12px;flex-wrap:wrap;min-height:0}
+}
+@media(max-width:364px){.rank .controls #undo svg{display:none}.rank .controls #undo{padding-inline:7px}.rank .controls #copy{font-size:14px}.links svg{display:none}.brand svg{width:22px}.links>*{padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){li input{appearance:auto}[data-run]{border:1px solid ButtonText}}
+
+section[data-feedback]{display:block;width:auto;border-top:1px solid #dae1de;padding-top:16px;
+  margin:18px 0 0;font-size:14px;color:#3d504e}
+#question{margin:0;color:#182b2a;font-size:17px;letter-spacing:-.025em}
+#disclosure,#receipt:not(:empty){margin-top:5px}
+#choices [role=group]{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+section[data-feedback] button{flex:1;white-space:nowrap;color:#182b2a;border:1px solid #98aaa4;padding:0 10px}
+section[data-feedback] button:hover,section[data-feedback] button:focus-visible{background:var(--accent)}
+#retry{margin-top:10px}
+</style>
+</head>
+<body class="picker">
+<header>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#182b2a" stroke-width="7" stroke-linecap="round"><path d="M32 12v40M12 32h40M18 18l28 28M18 46l28-28"/></g></svg><span class="for">For Voice actors rehearsing short scenes</span></div>
+  <div class="links"><a data-download href="https://github.com/2J/hq-doorway-draw/releases/latest/download/index.html" target="_blank" rel="noopener noreferrer" aria-label="Download standalone HTML">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download</a>
+  <button data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 11v10h14V11"/></svg>Share link</button></div>
+</header>
+<div id="shared" role="status"></div>
+<main data-product="picker">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">Doorway Draw</h1>
+    <p class="summary">“You’re early.” Play the same doorway scene four ways in one minute. Each draw gives you a different reason to say the line.</p>
+    <svg class="art" viewBox="0 0 400 280" aria-hidden="true">
+    <defs><clipPath id="iris"><circle cx="200" cy="140" r="127"/></clipPath></defs>
+    <path d="M7 44V12h32m322 0h32v32m0 192v32h-32m-322 0H7v-32" stroke="#3d241a" stroke-width="2"/>
+    <g id="aperture" clip-path="url(#iris)"></g>
+    <circle cx="200" cy="140" r="45" fill="#ff7045"/>
+    <circle cx="200" cy="140" r="30" fill="#321d18"/>
+    <circle cx="190" cy="129" r="7" fill="#ffe8a4"/>
+    </svg><div class="plate" aria-hidden="true"><span id="reading"></span><i></i></div>
+  </section>
+  <section class="sheet" aria-labelledby="heading">
+    <div class="row">
+      <h2 id="heading" tabindex="-1">Your list</h2>
+      <button data-edit>Edit list</button>
+    </div>
+    <div id="track" aria-hidden="true"></div>
+    <div id="editor" hidden>
+      <label for="items">One per line · 2–12 items</label>
+      <small id="edit-hint">Previous draws stay out until you start over. Renamed items count as new.</small>
+      <textarea data-items id="items" rows="6" aria-label="Items, one per line" aria-describedby="edit-hint error" spellcheck="false"></textarea>
+      <p id="error" role="alert"></p>
+    </div>
+    <div id="content">
+      <ol id="list"></ol>
+      <output data-result aria-live="polite" aria-atomic="true"></output>
+      <div id="duel"></div>
+    </div>
+    <div class="row controls">
+      <button id="undo" hidden><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5l-5 5 5 5M3 10h12a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+      <button data-run><span>Draw one</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div id="tools">
+      <button id="copy" hidden>Copy result</button>
+      <span id="notice" role="status"></span>
+      <button id="reset" hidden>Reset</button>
+    </div>
+    <details id="record" hidden><summary>Draw order</summary><ol id="history"></ol></details>
+    <textarea hidden id="manual" aria-label="Select this result to copy" readonly></textarea>
+    <section data-feedback hidden data-endpoint="https://styleon.dev/api/feedback/hq-doorway-draw/0bec2c717e5b878c" aria-labelledby="question">
+      <h3 id="question">How did it go?</h3>
+      <div id="choices">
+        <p id="disclosure">Optional · Send your answer to Styleon for public totals. Your list and result stay here.</p>
+        <div role="group" aria-labelledby="question" aria-describedby="disclosure">
+          <button data-answer="helpful">Helpful</button>
+          <button data-answer="blocked">Got stuck</button>
+          <button data-answer="unclear">Unclear</button>
+        </div>
+      </div>
+      <p id="receipt" role="status" tabindex="-1"></p>
+      <button id="retry" hidden>Retry</button>
+    </section>
+    <noscript>Enable JavaScript to use this tool.</noscript>
+  </section>
+</main>
+<footer><span>Edits clear on reload. Sharing sends the original link.</span></footer>
+<script type="application/json" id="product-spec">{"name":"Doorway Draw","summary":"“You’re early.” Play the same doorway scene four ways in one minute. Each draw gives you a different reason to say the line.","audience":"Voice actors rehearsing short scenes","kind":"picker","items":["Stall a guest at the door while your friends hide the cake.","Hurry a spy inside before the patrol returns.","Reassure a nervous interviewee that arriving early is fine.","Make a rival regret arriving first."]}</script>
+<script>
+'use strict';
+const one = s => document.querySelector(s);
+const spec = JSON.parse(one('#product-spec').textContent);
+const canonical = new URL(one('[rel=canonical]').href);
+const delivery = new URL(one('meta[name=styleon-delivery]').content);
+const run = one('[data-run]'), action = run.querySelector('span'), initial = action.textContent;
+const edit = one('[data-edit]'), editor = one('#editor'), field = one('[data-items]');
+const reset = one('#reset'), list = one('#list'), answer = one('[data-result]'), duel = one('#duel');
+const heading = one('#heading'), content = one('#content');
+const check = spec.kind === 'checklist', feedback = one('[data-feedback]');
+let items = spec.items, bag, order, current, left, right;
+
+function node(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+
+function result(title, detail, complete = true) {
+  feedback.hidden = !complete || !canAnswer || (check && !!list.querySelector('input:not(:checked)'));
+  answer.replaceChildren(node('strong', title), detail);
+}
+
+
+const rank = spec.kind === 'rank', picker = spec.kind === 'picker';
+const track = one('#track'), reading = one('#reading'), copy = one('#copy'), undo = one('#undo');
+const notice = one('#notice'), manual = one('#manual');
+let draws = [], historyStack = [], rev = 0;
+const controls = one('.controls'), record = one('#record');
+if (check) controls.prepend(copy);
+if (rank) controls.append(reset);
+duel.setAttribute('role','group');
+duel.setAttribute('aria-labelledby','heading');
+function shape(parent, type, props) {
+  const item = document.createElementNS('http://www.w3.org/2000/svg', type);
+  for (const [k,v] of Object.entries(props)) item.setAttribute(k, v);
+  parent.append(item);
+  return item;
+}
+if (check) {
+  for (let i = 0; i <= 48; i++) {
+    shape(one('#ticks'), 'path', {d:'M-148 0h'+(i%6?11:27), transform:'rotate('+i*3.75+')',
+      stroke:'#193f35','stroke-width':i%6?1.5:4});
+  }
+} else if (picker) {
+  for (let i = 0; i < 16; i++) {
+    const g = shape(one('#aperture'),'g',{transform:'rotate('+i*22.5+' 200 140)'});
+    shape(g,'path',{d:'M200 140L60 134L82 75Z',fill:i%2?'#341e16':'#ff764b'});
+    for (let k=0; k<5; k++) shape(g,'path',{d:'M200 140L59 '+(133-k*9),stroke:i%2?'#ffad54':'#331e16','stroke-width':1.4});
+  }
+} else {
+  for (let i = 0; i < 12; i++) {
+    const x=23+i*29;
+    shape(one('#fold'),'path',{d:'M'+x+' 228v-114l15 -19 14 11v114l-14 -11Z',
+      fill:i%2?'#cfceff':'#a9bcff'});
+    shape(one('#fold'),'path',{d:'M'+(x+15)+' 95l14 11v114l-14 -11Z',fill:i%2?'#7789ea':'#6375db'});
+  }
+}
+function invalidateCopy() {
+  rev++;
+  manual.hidden = true;
+  manual.value = notice.textContent = '';
+}
+function update() {
+  invalidateCopy();
+  const n = items.length;
+  const completed = check ? list.querySelectorAll(':checked').length
+    : picker ? draws.length : order.length > 1 ? order.length : 0;
+  const finished = completed === n;
+  const editing = !editor.hidden;
+  const descriptor = check?'checked':picker?'drawn':'sorted';
+  const amount = completed+' / '+n;
+  reading.textContent = check ? Math.round(100*completed/n)+'% complete'
+    : picker ? (draws.length ? 'Draw '+draws.length : 'No repeats') : historyStack.length ? historyStack.length+(historyStack.length===1?' choice':' choices') : '↑ ↓ and Enter';
+  track.hidden = editing;
+  track.replaceChildren(...items.map((_,i)=>{
+    const mark = node('i','');
+    if (i<completed) mark.className = 'on';
+    return mark;
+  }), node('span',amount+' '+descriptor));
+  run.hidden = !editing && rank && !finished;
+  undo.hidden = editing || check || (picker && !historyStack.length);
+  undo.disabled = !historyStack.length;
+  reset.hidden = editing || !(rank ? (historyStack.length || completed) && !finished : completed && (check || !finished));
+  if (rank) {
+    if (finished && copy.parentElement !== controls) controls.insertBefore(copy,run);
+    if (!finished && copy.parentElement === controls) one('#tools').prepend(copy);
+  }
+  copy.hidden = editing || !(check || picker && completed || rank && finished);
+  copy.textContent = check ? 'Copy checklist' : picker ? 'Copy draw order' : 'Copy ranking';
+  record.hidden = editing || !picker || !draws.length;
+  if (!editing) {
+    action.textContent = check ? finished ? 'Review list' : 'Find next step'
+      : picker ? !completed ? 'Draw one' : finished ? 'Start over' : 'Draw another' : 'Rank again';
+  }
+  if (check) {
+    one('#needle').style.transform = 'rotate('+(5+170*completed/n)+'deg)';
+    one('#arc').setAttribute('stroke-dasharray',(100*completed/n)+' 100');
+  } else if (picker) {
+    if (!editing) heading.textContent = !completed ? 'Draw without repeats' : finished ? 'Last draw' : 'Your draw';
+    one('#aperture').style.transform='rotate('+(completed*73)+'deg)';
+  } else {
+    [...one('#fold').children].forEach((el,i)=>{
+      const k=Math.floor(i/2),mix=completed/n;
+      el.style.transform='translateY('+Math.round(-56+33*Math.sin(k*.6+completed)*(1-mix)+mix*(k-6)*9)+'px)';
+    });
+  }
+}
+function draw() {
+  list.replaceChildren();
+  for (const text of items) {
+    const row = node('li','');
+    if (check) {
+      const label = node('label','');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      label.append(box,text);
+      row.append(label);
+    } else row.textContent = text;
+    list.append(row);
+  }
+}
+function checkProgress() {
+  const boxes = [...list.querySelectorAll('input')];
+  const pending = boxes.filter(box=>!box.checked);
+  const done = items.length - pending.length;
+  for (const row of list.children) row.classList.remove('next');
+  if (done && pending.length) pending[0].closest('li').classList.add('next');
+  heading.textContent = pending.length ? 'Your checklist' : 'All checked off';
+  result(done+' of '+items.length+' complete',pending.length
+    ? 'Next: '+pending[0].parentElement.textContent : 'All checked off.', !pending.length);
+  update();
+}
+function pickerResult() {
+  bag = [...items.keys()].filter(i=>!draws.includes(i));
+  list.hidden = !!draws.length;
+  one('#history').replaceChildren(...draws.map(i=>node('li',items[i])));
+  if (draws.length) {
+    result(items[draws.at(-1)],bag.length?bag.length+' left to draw':'Every option has been drawn.');
+  } else {
+    answer.replaceChildren();
+    feedback.hidden = true;
+    record.open = false;
+  }
+  update();
+}
+function compare(focus = true) {
+  duel.replaceChildren();
+  list.hidden = order.length < items.length;
+  if (!list.hidden) {
+    heading.textContent = 'Your ranking';
+    list.replaceChildren(...order.map(i=>node('li',items[i])));
+    list.firstElementChild.className='winner';
+    result('Top pick',items[order[0]]);
+    update();
+    if (focus) {
+      heading.focus();
+      heading.scrollIntoView({block:'start'});
+    }
+    return;
+  }
+  heading.textContent = 'Which comes first?';
+  current = items.findIndex((_,i)=>!order.includes(i));
+  const middle = Math.floor((left+right)/2);
+  result('Comparing option '+(order.length+1)+' of '+items.length,
+    'Choose which comes first.',false);
+  for (const index of [current,order[middle]]) {
+    const button = node('button',items[index]);
+    button.className = 'option';
+    button.dataset.choice = index;
+    button.onclick = () => {
+      historyStack.push({order:[...order],left,right});
+      if (index === current) right=middle;
+      else left=middle+1;
+      if (left===right) {
+        order.splice(left,0,current);
+        left=0;
+        right=order.length;
+      }
+      compare();
+    };
+    duel.append(button);
+  }
+  update();
+  if (focus) duel.firstElementChild.focus();
+}
+function start() {
+  invalidateCopy();
+  order=[0]; left=0; right=1;
+  historyStack=[]; draws=[];
+  answer.replaceChildren();
+  feedback.hidden = true;
+  if (rank) return compare(false);
+  draw();
+  if (picker) return pickerResult();
+  heading.textContent='Your checklist';
+  update();
+}
+function updateItems(values) {
+  // Resolve retained items by their normalized labels, never by their position.
+  const keys=values.map(key);
+  const moved=i=>keys.indexOf(key(items[i]));
+  const checked=check?[...list.children].flatMap((row,i)=>row.querySelector(':checked')?[moved(i)]:[]):[];
+  const kept = (picker?draws:order).map(moved).filter(i=>i>=0);
+  items=values;
+  historyStack=[];
+  if (rank) {
+    order=kept.length?kept:[0];
+    left=0;right=order.length;
+    return compare();
+  }
+  draw();
+  if (picker) {
+    draws=kept;
+    return pickerResult();
+  }
+  for (const i of checked) if (i>=0) list.children[i].querySelector('input').checked=true;
+  checkProgress();
+}
+function resultText() {
+  return (check ? [...list.querySelectorAll('input')].map((box,i)=>(box.checked?'[x] ':'[ ] ')+items[i])
+    : (picker?draws:order).map((index,i)=>(i+1)+'. '+items[index])).join('\n');
+}
+copy.onclick = async () => {
+  if (copy.hidden) return;
+  const text=resultText(), before=rev;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (rev===before) notice.textContent='Copied.';
+  } catch {
+    if (rev!==before) return;
+    notice.textContent='Select and copy below.';
+    manual.value=text;
+    manual.hidden=false;
+    manual.focus();manual.select();
+  }
+};
+undo.onclick = () => {
+  if (!historyStack.length) return;
+  if (picker) {
+    historyStack.pop();
+    draws.pop();
+    pickerResult();
+    run.focus();
+  } else {
+    ({order,left,right}=historyStack.pop());
+    compare();
+  }
+};
+function toggleEditor() {
+  const opening=editor.hidden;
+  editor.hidden=!opening;
+  content.hidden=opening;
+  edit.textContent=opening?'Cancel':'Edit list';
+  one('#error').textContent='';
+  field.removeAttribute('aria-invalid');
+  if (opening) {
+    field.value=items.join('\n');
+    feedback.dataset.wasHidden=String(feedback.hidden);
+    feedback.hidden=true;
+    heading.dataset.previous=heading.textContent;
+    heading.textContent='Edit list';
+    action.textContent='Save list';
+    field.focus();
+  } else {
+    heading.textContent=heading.dataset.previous;
+    feedback.hidden=feedback.dataset.wasHidden==='true';
+    edit.focus();
+  }
+  update();
+}
+const key=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+edit.onclick=toggleEditor;
+field.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing)toggleEditor()};
+list.onchange=checkProgress;
+duel.onkeydown=e=>{
+  if (e.key==='ArrowDown'||e.key==='ArrowUp') {
+    e.preventDefault();
+    (e.key==='ArrowDown'?duel.lastElementChild:duel.firstElementChild).focus();
+  } else if(e.key==='Enter'&&e.repeat)e.preventDefault();
+};
+reset.onclick=()=>{
+  start();
+  (rank?duel.firstElementChild:check?list.querySelector('input'):run).focus();
+};
+run.onclick=()=>{
+  if (!editor.hidden) {
+    const values=field.value.split('\n').map(s=>s.trim()).filter(Boolean);
+    if (values.length<2||values.length>12||new Set(values.map(key)).size!==values.length||
+        values.some(s=>[...s].length>100)) {
+      one('#error').textContent='Enter 2–12 different items, up to 100 characters each.';
+      field.setAttribute('aria-invalid','true');
+      field.focus();
+      return;
+    }
+    toggleEditor();
+    if(JSON.stringify(values)!==JSON.stringify(items))updateItems(values);
+    return;
+  }
+  if(check) {
+    const target=list.querySelector('input:not(:checked)')||list.querySelector('input');
+    target.focus();
+    target.scrollIntoView({block:'center'});
+    return;
+  }
+  if(picker&&bag.length) {
+    const index=bag[Math.floor(Math.random()*bag.length)];
+    historyStack.push(index);
+    draws.push(index);
+    pickerResult();
+    return;
+  }
+  start();
+  if (rank) duel.firstElementChild.focus();
+};
+
+one('[data-share]').onclick = async () => {
+  const shared = one('#shared');
+  shared.textContent = '';
+  if (navigator.share) {
+    try { await navigator.share({ url: canonical.href }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(canonical.href);
+    shared.textContent = 'Tool link copied.';
+  } catch {
+    const link = node('a', canonical.href);
+    link.href = canonical.href;
+    shared.replaceChildren('Copy the link: ', link);
+  }
+};
+
+
+// Only a deliberate answer can trigger a request. Keep the same receipt for a manual retry.
+const onDelivery = location.origin === delivery.origin &&
+  [delivery.pathname, delivery.pathname + 'index.html'].includes(location.pathname) &&
+  typeof crypto.randomUUID === 'function';
+let canAnswer = onDelivery && window.top === window;
+if (onDelivery && window.parent === window.top && window.parent !== window) {
+  window.addEventListener('message', function admit(event) {
+    if (!event.isTrusted || event.source !== window.parent || event.origin !== 'https://styleon.dev' ||
+        event.data !== canonical.href) return;
+    window.removeEventListener('message', admit);
+    canAnswer = true;
+    // A fast visitor may already have reached a result before the wrapper finished loading.
+    if (answer.childElementCount && !duel.childElementCount && !(check && list.querySelector('input:not(:checked)'))) {
+      if (editor.hidden) feedback.hidden = false;
+      else feedback.dataset.wasHidden = 'false';
+    }
+  });
+}
+if (onDelivery) {
+  const choices = one('#choices'), receipt = one('#receipt'), retry = one('#retry');
+  let submission, pending = false, confirmed = false;
+  async function submit(event) {
+    if (!canAnswer || !event.isTrusted || pending || confirmed || feedback.hidden) return;
+    const button = event.currentTarget;
+    if (!submission) {
+      if (button === retry) return;
+      submission = JSON.stringify({id: crypto.randomUUID(), answer: button.dataset.answer});
+    } else if (button !== retry) return;
+    pending = true;
+    choices.hidden = retry.hidden = true;
+    receipt.textContent = 'Sending…';
+    receipt.focus({preventScroll: true});
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(feedback.dataset.endpoint, {
+        method: 'POST', body: submission, headers: {'Content-Type': 'application/json'},
+        referrerPolicy: 'no-referrer', credentials: 'omit', redirect: 'error', signal: controller.signal
+      });
+      const result = response.status === 200 && await response.json();
+      if (result?.accepted !== true || Object.keys(result).length !== 1) throw new Error();
+      confirmed = true;
+      receipt.textContent = 'Thank you. Your answer was counted.';
+    } catch {
+      receipt.textContent = 'We couldn’t confirm your answer. Retry sends the same response.';
+      retry.hidden = false;
+    } finally {
+      clearTimeout(timer);
+      pending = false;
+    }
+  }
+  for (const button of choices.querySelectorAll('button')) button.onclick = submit;
+  retry.onclick = submit;
+}
+start();
+if (location.origin === delivery.origin &&
+    [delivery.pathname, delivery.pathname + 'index.html'].includes(location.pathname)) {
+  one('[rel=icon]').href = './icon.svg';
+  const manifest = document.createElement('link');
+  manifest.rel = 'manifest';
+  manifest.href = './manifest.webmanifest';
+  document.head.append(manifest);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
